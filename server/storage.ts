@@ -3,6 +3,7 @@ import {
   nexusRules,
   complianceStatus,
   invoices,
+  alerts,
   type User,
   type UpsertUser,
   type NexusRule,
@@ -11,6 +12,8 @@ import {
   type InsertComplianceStatus,
   type Invoice,
   type InsertInvoice,
+  type Alert,
+  type InsertAlert,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, and, sql } from "drizzle-orm";
@@ -42,6 +45,13 @@ export interface IStorage {
     taxCollected: number;
     invoiceCount: number;
   }>;
+  
+  // Alert operations
+  getAlertsByUser(userId: string): Promise<Alert[]>;
+  createAlert(alert: InsertAlert): Promise<Alert>;
+  markAlertRead(id: number, userId: string): Promise<Alert | undefined>;
+  dismissAlert(id: number, userId: string): Promise<Alert | undefined>;
+  getUnreadAlertCount(userId: string): Promise<number>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -164,6 +174,59 @@ export class DatabaseStorage implements IStorage {
       taxCollected,
       invoiceCount,
     };
+  }
+
+  // Alert operations
+  async getAlertsByUser(userId: string): Promise<Alert[]> {
+    return await db
+      .select()
+      .from(alerts)
+      .where(eq(alerts.userId, userId))
+      .orderBy(sql`${alerts.createdAt} DESC`);
+  }
+
+  async createAlert(alert: InsertAlert): Promise<Alert> {
+    const [newAlert] = await db.insert(alerts).values(alert).returning();
+    return newAlert;
+  }
+
+  async markAlertRead(id: number, userId: string): Promise<Alert | undefined> {
+    const [updatedAlert] = await db
+      .update(alerts)
+      .set({ isRead: true })
+      .where(and(eq(alerts.id, id), eq(alerts.userId, userId)))
+      .returning();
+    return updatedAlert;
+  }
+
+  async dismissAlert(id: number, userId: string): Promise<Alert | undefined> {
+    const [dismissedAlert] = await db
+      .update(alerts)
+      .set({ isDismissed: true })
+      .where(and(eq(alerts.id, id), eq(alerts.userId, userId)))
+      .returning();
+    return dismissedAlert;
+  }
+
+  async getUnreadAlertCount(userId: string): Promise<number> {
+    const result = await db
+      .select({ count: sql<number>`count(*)::int` })
+      .from(alerts)
+      .where(
+        and(
+          eq(alerts.userId, userId),
+          eq(alerts.isRead, false),
+          eq(alerts.isDismissed, false)
+        )
+      );
+    return result[0]?.count || 0;
+  }
+
+  async markAlertEmailSent(id: number): Promise<void> {
+    await db
+      .update(alerts)
+      .set({ emailSent: true })
+      .where(eq(alerts.id, id));
   }
 }
 

@@ -80,10 +80,36 @@ export const invoices = pgTable("invoices", {
   updatedAt: timestamp("updated_at").defaultNow(),
 });
 
+// Alert notification types enum
+export const alertTypeEnum = pgEnum('alert_type', [
+  'nexus_triggered', 
+  'approaching_threshold', 
+  'registration_reminder',
+  'tax_filing_deadline',
+  'compliance_update'
+]);
+
+// Alerts table for tracking notifications
+export const alerts = pgTable("alerts", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  type: alertTypeEnum("alert_type").notNull(),
+  state: varchar("state", { length: 2 }),
+  title: varchar("title").notNull(),
+  message: varchar("message").notNull(),
+  priority: varchar("priority").default('medium'), // low, medium, high, critical
+  isRead: boolean("is_read").default(false),
+  isDismissed: boolean("is_dismissed").default(false),
+  emailSent: boolean("email_sent").default(false),
+  metadata: jsonb("metadata"), // Additional data like thresholds, amounts, etc.
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
 // Relations
 export const usersRelations = relations(users, ({ many }) => ({
   complianceStatuses: many(complianceStatus),
   invoices: many(invoices),
+  alerts: many(alerts),
 }));
 
 export const complianceStatusRelations = relations(complianceStatus, ({ one }) => ({
@@ -96,6 +122,13 @@ export const complianceStatusRelations = relations(complianceStatus, ({ one }) =
 export const invoicesRelations = relations(invoices, ({ one }) => ({
   user: one(users, {
     fields: [invoices.userId],
+    references: [users.id],
+  }),
+}));
+
+export const alertsRelations = relations(alerts, ({ one }) => ({
+  user: one(users, {
+    fields: [alerts.userId],
     references: [users.id],
   }),
 }));
@@ -123,6 +156,11 @@ export const insertInvoiceSchema = createInsertSchema(invoices).omit({
   updatedAt: true,
 });
 
+export const insertAlertSchema = createInsertSchema(alerts).omit({
+  id: true,
+  createdAt: true,
+});
+
 // Types
 export type UpsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
@@ -132,3 +170,5 @@ export type InsertComplianceStatus = z.infer<typeof insertComplianceStatusSchema
 export type ComplianceStatus = typeof complianceStatus.$inferSelect;
 export type InsertInvoice = z.infer<typeof insertInvoiceSchema>;
 export type Invoice = typeof invoices.$inferSelect;
+export type InsertAlert = z.infer<typeof insertAlertSchema>;
+export type Alert = typeof alerts.$inferSelect;

@@ -4,6 +4,7 @@ import { storage } from "./storage";
 import { setupAuth, isAuthenticated } from "./replitAuth";
 import { taxService } from "./services/taxService";
 import { stripeService } from "./services/stripeService";
+import { monitoringService } from "./services/monitoringService";
 import { z } from "zod";
 import { fromZodError } from "zod-validation-error";
 
@@ -273,6 +274,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
         status: 'draft',
       });
 
+      // Update compliance tracking and check for nexus alerts
+      const alerts = await monitoringService.updateComplianceFromInvoice(
+        userId,
+        validatedData.customerData.address.state,
+        subtotal + taxAmount
+      );
+      
+      if (alerts.length > 0) {
+        await monitoringService.processAlerts(alerts);
+      }
+
       res.json(invoice);
 
     } catch (error) {
@@ -325,6 +337,83 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error fetching dashboard stats:", error);
       res.status(500).json({ message: "Failed to fetch dashboard stats" });
+    }
+  });
+
+  // Alert routes
+  app.get('/api/alerts', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const alerts = await storage.getAlertsByUser(userId);
+      res.json(alerts);
+    } catch (error) {
+      console.error("Error fetching alerts:", error);
+      res.status(500).json({ message: "Failed to fetch alerts" });
+    }
+  });
+
+  app.get('/api/alerts/unread-count', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const count = await storage.getUnreadAlertCount(userId);
+      res.json({ count });
+    } catch (error) {
+      console.error("Error fetching unread alert count:", error);
+      res.status(500).json({ message: "Failed to fetch unread alert count" });
+    }
+  });
+
+  app.patch('/api/alerts/:id/read', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { id } = req.params;
+      const alert = await storage.markAlertRead(parseInt(id), userId);
+      
+      if (!alert) {
+        return res.status(404).json({ message: "Alert not found" });
+      }
+      
+      res.json(alert);
+    } catch (error) {
+      console.error("Error marking alert as read:", error);
+      res.status(500).json({ message: "Failed to mark alert as read" });
+    }
+  });
+
+  app.patch('/api/alerts/:id/dismiss', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { id } = req.params;
+      const alert = await storage.dismissAlert(parseInt(id), userId);
+      
+      if (!alert) {
+        return res.status(404).json({ message: "Alert not found" });
+      }
+      
+      res.json(alert);
+    } catch (error) {
+      console.error("Error dismissing alert:", error);
+      res.status(500).json({ message: "Failed to dismiss alert" });
+    }
+  });
+
+  // Trigger manual nexus check (for testing or manual updates)
+  app.post('/api/monitoring/check-thresholds', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const alerts = await monitoringService.checkNexusThresholds(userId);
+      
+      if (alerts.length > 0) {
+        await monitoringService.processAlerts(alerts);
+      }
+      
+      res.json({ 
+        message: "Threshold check completed",
+        alertsGenerated: alerts.length 
+      });
+    } catch (error) {
+      console.error("Error checking thresholds:", error);
+      res.status(500).json({ message: "Failed to check thresholds" });
     }
   });
 

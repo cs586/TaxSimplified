@@ -1,6 +1,7 @@
 import { useAuth } from '@/hooks/useAuth';
 import { useTier } from '@/contexts/TierContext';
 import { LanguageSwitcher } from './LanguageSwitcher';
+import { AlertsPanel } from './AlertsPanel';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { 
@@ -53,6 +54,7 @@ export function Header() {
         </nav>
         
         <div className="flex items-center space-x-4">
+          <AlertsPanel />
           <LanguageSwitcher />
           
           {/* Tier Badge */}
