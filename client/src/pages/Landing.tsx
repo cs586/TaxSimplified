@@ -47,10 +47,8 @@ export default function Landing() {
                 {t('app.name')}
               </span>
             </div>
-            <Button asChild data-testid="login-button">
-              <a href="/api/login">
-                {t('auth.login')}
-              </a>
+            <Button onClick={() => window.location.href = '/api/login'} data-testid="login-button">
+              {t('auth.login')}
             </Button>
           </div>
         </div>
@@ -66,11 +64,9 @@ export default function Landing() {
             {t('landing.hero.subtitle')}
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" asChild data-testid="get-started-button">
-              <a href="/api/login">
-                {t('landing.hero.get_started')}
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </a>
+            <Button size="lg" onClick={() => window.location.href = '/api/login'} data-testid="get-started-button">
+              {t('landing.hero.get_started')}
+              <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
             <Button size="lg" variant="outline" data-testid="learn-more-button">
               {t('landing.hero.learn_more')}
