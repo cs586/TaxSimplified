@@ -16,6 +16,7 @@ import Dashboard from "@/pages/Dashboard";
 import Invoices from "@/pages/Invoices";
 import Settings from "@/pages/Settings";
 import Subscribe from "@/pages/Subscribe";
+import Registration from "@/pages/Registration";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -40,6 +41,7 @@ function Router() {
           <Route path="/" component={Dashboard} />
           <Route path="/dashboard" component={Dashboard} />
           <Route path="/invoices" component={Invoices} />
+          <Route path="/registration" component={Registration} />
           <Route path="/settings" component={Settings} />
           <Route path="/subscribe" component={Subscribe} />
           <Route component={NotFound} />

@@ -5,6 +5,7 @@ import { setupAuth, isAuthenticated } from "./replitAuth";
 import { taxService } from "./services/taxService";
 import { stripeService } from "./services/stripeService";
 import { monitoringService } from "./services/monitoringService";
+import { registrationService } from "./services/registrationService";
 import { z } from "zod";
 import { fromZodError } from "zod-validation-error";
 
@@ -414,6 +415,114 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error checking thresholds:", error);
       res.status(500).json({ message: "Failed to check thresholds" });
+    }
+  });
+
+  // Registration workflow routes
+  app.get('/api/registrations', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const registrations = await storage.getRegistrationsByUser(userId);
+      res.json(registrations);
+    } catch (error) {
+      console.error("Error fetching registrations:", error);
+      res.status(500).json({ message: "Failed to fetch registrations" });
+    }
+  });
+
+  app.get('/api/registrations/requirements', isAuthenticated, async (req: any, res) => {
+    try {
+      const { state } = req.query;
+      
+      if (state && typeof state === 'string') {
+        const requirements = registrationService.getRegistrationRequirements(state);
+        if (!requirements) {
+          return res.status(404).json({ message: "Requirements not found for state" });
+        }
+        res.json(requirements);
+      } else {
+        const allRequirements = registrationService.getAllRegistrationRequirements();
+        res.json(allRequirements);
+      }
+    } catch (error) {
+      console.error("Error fetching registration requirements:", error);
+      res.status(500).json({ message: "Failed to fetch registration requirements" });
+    }
+  });
+
+  app.post('/api/registrations/initiate', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { state } = req.body;
+      
+      if (!state) {
+        return res.status(400).json({ message: "State is required" });
+      }
+      
+      const registration = await registrationService.initiateRegistration(userId, state);
+      res.json(registration);
+    } catch (error: any) {
+      console.error("Error initiating registration:", error);
+      if (error.message?.includes('already exists')) {
+        res.status(409).json({ message: error.message });
+      } else {
+        res.status(500).json({ message: "Failed to initiate registration" });
+      }
+    }
+  });
+
+  app.patch('/api/registrations/:id/status', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { id } = req.params;
+      const { status, ...updates } = req.body;
+      
+      if (!status) {
+        return res.status(400).json({ message: "Status is required" });
+      }
+      
+      const registration = await registrationService.updateRegistrationStatus(
+        parseInt(id),
+        userId,
+        status,
+        updates
+      );
+      
+      if (!registration) {
+        return res.status(404).json({ message: "Registration not found" });
+      }
+      
+      res.json(registration);
+    } catch (error) {
+      console.error("Error updating registration status:", error);
+      res.status(500).json({ message: "Failed to update registration status" });
+    }
+  });
+
+  app.post('/api/registrations/:id/documents', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { id } = req.params;
+      const { documents } = req.body;
+      
+      if (!documents || !Array.isArray(documents)) {
+        return res.status(400).json({ message: "Documents array is required" });
+      }
+      
+      const registration = await registrationService.submitRegistrationDocuments(
+        parseInt(id),
+        userId,
+        documents
+      );
+      
+      if (!registration) {
+        return res.status(404).json({ message: "Registration not found" });
+      }
+      
+      res.json(registration);
+    } catch (error) {
+      console.error("Error submitting documents:", error);
+      res.status(500).json({ message: "Failed to submit documents" });
     }
   });
 

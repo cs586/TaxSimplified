@@ -244,6 +244,98 @@ This is an automated alert. Do not reply to this email.
     }
   }
 
+  async sendRegistrationInitiated(data: {
+    to: string;
+    userName: string;
+    state: string;
+    requirements?: any;
+  }): Promise<boolean> {
+    if (!this.sendEmail) return false;
+
+    const subject = `Registration Process Started for ${data.state}`;
+    const html = `
+      <html>
+      <body>
+        <h2>Registration Initiated</h2>
+        <p>Hello ${data.userName},</p>
+        <p>Your tax registration process for ${data.state} has been initiated.</p>
+        ${data.requirements ? `
+          <h3>Requirements:</h3>
+          <ul>
+            ${data.requirements.requiredDocuments.map((doc: string) => `<li>${doc}</li>`).join('')}
+          </ul>
+          <p>Processing Time: ${data.requirements.processingTime}</p>
+          <p>Registration Fee: $${data.requirements.fee}</p>
+        ` : ''}
+      </body>
+      </html>
+    `;
+
+    try {
+      return await this.sendEmail({ to: data.to, subject, html });
+    } catch (error) {
+      console.error('Failed to send registration initiated email:', error);
+      return false;
+    }
+  }
+
+  async sendRegistrationApproved(data: {
+    to: string;
+    userName: string;
+    state: string;
+    registrationNumber: string;
+  }): Promise<boolean> {
+    if (!this.sendEmail) return false;
+
+    const subject = `✅ Tax Registration Approved for ${data.state}`;
+    const html = `
+      <html>
+      <body>
+        <h2>Registration Approved!</h2>
+        <p>Hello ${data.userName},</p>
+        <p>Great news! Your tax registration for ${data.state} has been approved.</p>
+        <p><strong>Registration Number:</strong> ${data.registrationNumber}</p>
+        <p>You can now begin collecting and remitting sales tax in ${data.state}.</p>
+      </body>
+      </html>
+    `;
+
+    try {
+      return await this.sendEmail({ to: data.to, subject, html });
+    } catch (error) {
+      console.error('Failed to send registration approved email:', error);
+      return false;
+    }
+  }
+
+  async sendDocumentsSubmitted(data: {
+    to: string;
+    userName: string;
+    state: string;
+    documentCount: number;
+  }): Promise<boolean> {
+    if (!this.sendEmail) return false;
+
+    const subject = `Documents Submitted for ${data.state} Registration`;
+    const html = `
+      <html>
+      <body>
+        <h2>Documents Successfully Submitted</h2>
+        <p>Hello ${data.userName},</p>
+        <p>We've received your ${data.documentCount} documents for ${data.state} tax registration.</p>
+        <p>Your application is now under review. We'll notify you once it's processed.</p>
+      </body>
+      </html>
+    `;
+
+    try {
+      return await this.sendEmail({ to: data.to, subject, html });
+    } catch (error) {
+      console.error('Failed to send documents submitted email:', error);
+      return false;
+    }
+  }
+
   async sendRegistrationReminder(data: {
     to: string;
     userName: string;

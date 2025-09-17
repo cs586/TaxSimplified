@@ -1,6 +1,7 @@
 import { sql } from 'drizzle-orm';
 import {
   boolean,
+  date,
   decimal,
   index,
   integer,
@@ -8,6 +9,7 @@ import {
   pgEnum,
   pgTable,
   serial,
+  text,
   timestamp,
   varchar,
 } from "drizzle-orm/pg-core";
@@ -89,6 +91,15 @@ export const alertTypeEnum = pgEnum('alert_type', [
   'compliance_update'
 ]);
 
+// Registration status enum
+export const registrationStatusEnum = pgEnum('registration_status', [
+  'not_started',
+  'in_progress',
+  'documents_submitted',
+  'approved',
+  'rejected',
+]);
+
 // Alerts table for tracking notifications
 export const alerts = pgTable("alerts", {
   id: serial("id").primaryKey(),
@@ -105,11 +116,28 @@ export const alerts = pgTable("alerts", {
   createdAt: timestamp("created_at").defaultNow(),
 });
 
+// Registration workflow table
+export const registrations = pgTable("registrations", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  state: varchar("state", { length: 2 }).notNull(),
+  status: registrationStatusEnum("status").default('not_started').notNull(),
+  taxId: varchar("tax_id"),
+  registrationNumber: varchar("registration_number"),
+  effectiveDate: date("effective_date"),
+  expirationDate: date("expiration_date"),
+  documentsSubmitted: jsonb("documents_submitted").default(sql`'[]'::jsonb`),
+  notes: text("notes"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
 // Relations
 export const usersRelations = relations(users, ({ many }) => ({
   complianceStatuses: many(complianceStatus),
   invoices: many(invoices),
   alerts: many(alerts),
+  registrations: many(registrations),
 }));
 
 export const complianceStatusRelations = relations(complianceStatus, ({ one }) => ({
@@ -129,6 +157,13 @@ export const invoicesRelations = relations(invoices, ({ one }) => ({
 export const alertsRelations = relations(alerts, ({ one }) => ({
   user: one(users, {
     fields: [alerts.userId],
+    references: [users.id],
+  }),
+}));
+
+export const registrationsRelations = relations(registrations, ({ one }) => ({
+  user: one(users, {
+    fields: [registrations.userId],
     references: [users.id],
   }),
 }));
@@ -161,6 +196,12 @@ export const insertAlertSchema = createInsertSchema(alerts).omit({
   createdAt: true,
 });
 
+export const insertRegistrationSchema = createInsertSchema(registrations).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
 // Types
 export type UpsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
@@ -172,3 +213,5 @@ export type InsertInvoice = z.infer<typeof insertInvoiceSchema>;
 export type Invoice = typeof invoices.$inferSelect;
 export type InsertAlert = z.infer<typeof insertAlertSchema>;
 export type Alert = typeof alerts.$inferSelect;
+export type InsertRegistration = z.infer<typeof insertRegistrationSchema>;
+export type Registration = typeof registrations.$inferSelect;

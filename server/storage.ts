@@ -4,6 +4,7 @@ import {
   complianceStatus,
   invoices,
   alerts,
+  registrations,
   type User,
   type UpsertUser,
   type NexusRule,
@@ -14,6 +15,8 @@ import {
   type InsertInvoice,
   type Alert,
   type InsertAlert,
+  type Registration,
+  type InsertRegistration,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, and, sql } from "drizzle-orm";
@@ -52,6 +55,13 @@ export interface IStorage {
   markAlertRead(id: number, userId: string): Promise<Alert | undefined>;
   dismissAlert(id: number, userId: string): Promise<Alert | undefined>;
   getUnreadAlertCount(userId: string): Promise<number>;
+  markAlertEmailSent(id: number): Promise<void>;
+  
+  // Registration workflow operations
+  getRegistrationsByUser(userId: string): Promise<Registration[]>;
+  getRegistration(id: number): Promise<Registration | undefined>;
+  createRegistration(registration: InsertRegistration): Promise<Registration>;
+  updateRegistration(id: number, userId: string, updates: Partial<InsertRegistration>): Promise<Registration | undefined>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -227,6 +237,47 @@ export class DatabaseStorage implements IStorage {
       .update(alerts)
       .set({ emailSent: true })
       .where(eq(alerts.id, id));
+  }
+
+  // Registration workflow operations
+  async getRegistrationsByUser(userId: string): Promise<Registration[]> {
+    return await db
+      .select()
+      .from(registrations)
+      .where(eq(registrations.userId, userId))
+      .orderBy(sql`${registrations.createdAt} DESC`);
+  }
+
+  async getRegistration(id: number): Promise<Registration | undefined> {
+    const [registration] = await db
+      .select()
+      .from(registrations)
+      .where(eq(registrations.id, id));
+    return registration;
+  }
+
+  async createRegistration(registration: InsertRegistration): Promise<Registration> {
+    const [newRegistration] = await db
+      .insert(registrations)
+      .values(registration)
+      .returning();
+    return newRegistration;
+  }
+
+  async updateRegistration(
+    id: number, 
+    userId: string, 
+    updates: Partial<InsertRegistration>
+  ): Promise<Registration | undefined> {
+    const [updatedRegistration] = await db
+      .update(registrations)
+      .set({
+        ...updates,
+        updatedAt: new Date(),
+      })
+      .where(and(eq(registrations.id, id), eq(registrations.userId, userId)))
+      .returning();
+    return updatedRegistration;
   }
 }
 
