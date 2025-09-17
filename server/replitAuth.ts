@@ -102,22 +102,18 @@ export async function setupAuth(app: Express) {
   passport.deserializeUser((user: Express.User, cb) => cb(null, user));
 
   app.get("/api/login", (req, res, next) => {
-    // Find the matching strategy for the current hostname
-    const domains = process.env.REPLIT_DOMAINS!.split(",");
-    const matchingDomain = domains.find(d => req.hostname.includes(d)) || domains[0];
-    
-    passport.authenticate(`replitauth:${matchingDomain}`, {
+    // Use the first domain from REPLIT_DOMAINS as the strategy name
+    const domain = process.env.REPLIT_DOMAINS!.split(",")[0];
+    passport.authenticate(`replitauth:${domain}`, {
       prompt: "login consent",
       scope: ["openid", "email", "profile", "offline_access"],
     })(req, res, next);
   });
 
   app.get("/api/callback", (req, res, next) => {
-    // Find the matching strategy for the current hostname
-    const domains = process.env.REPLIT_DOMAINS!.split(",");
-    const matchingDomain = domains.find(d => req.hostname.includes(d)) || domains[0];
-    
-    passport.authenticate(`replitauth:${matchingDomain}`, {
+    // Use the first domain from REPLIT_DOMAINS as the strategy name
+    const domain = process.env.REPLIT_DOMAINS!.split(",")[0];
+    passport.authenticate(`replitauth:${domain}`, {
       successReturnToOrRedirect: "/",
       failureRedirect: "/api/login",
     })(req, res, next);
