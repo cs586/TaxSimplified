@@ -1,0 +1,385 @@
+{
+  "app": {
+    "name": "税务合规专家"
+  },
+  "nav": {
+    "dashboard": "仪表板",
+    "invoices": "发票",
+    "nexus_tracking": "税收关联追踪",
+    "compliance": "合规管理",
+    "settings": "设置"
+  },
+  "auth": {
+    "login": "登录",
+    "logout": "退出登录",
+    "unauthorized": "未授权访问",
+    "redirecting": "您已退出登录，正在重新登录..."
+  },
+  "landing": {
+    "hero": {
+      "title": "美国销售税合规变得简单",
+      "subtitle": "专为中文用户设计的SaaS公司税收自动化解决方案，包含关联追踪、实时税收计算和合规管理。",
+      "get_started": "免费开始",
+      "learn_more": "了解更多"
+    },
+    "features": {
+      "title": "税收合规所需的一切",
+      "subtitle": "全面的工具帮助您自信地管理美国销售税义务。",
+      "nexus_tracking": {
+        "title": "关联追踪",
+        "description": "自动监控所有美国州的销售阈值，在接近关联要求时及时通知。"
+      },
+      "invoice_generation": {
+        "title": "发票生成",
+        "description": "创建专业的、符合税收规定的发票，每笔交易都有实时税收计算。"
+      },
+      "compliance": {
+        "title": "合规监控",
+        "description": "通过智能警报和建议，掌握注册要求和申报截止日期。"
+      }
+    },
+    "benefits": {
+      "title": "为什么SaaS公司选择我们",
+      "subtitle": "专为软件公司进入美国市场的独特挑战而构建。",
+      "automated_tracking": "自动化关联阈值监控",
+      "real_time_calculations": "通过TaxJar实时税收计算",
+      "compliance_alerts": "主动合规警报和截止日期",
+      "professional_invoices": "专业发票生成",
+      "bilingual_support": "完整双语支持（英文/中文）",
+      "expert_guidance": "复杂场景的专家指导"
+    },
+    "cta": {
+      "title": "准备好合规了吗？",
+      "description": "加入数百家信任我们处理美国税收合规的SaaS公司。",
+      "button": "开始免费试用",
+      "no_credit_card": "无需信用卡"
+    },
+    "footer": {
+      "copyright": "© 2024 税务合规专家。版权所有。"
+    }
+  },
+  "dashboard": {
+    "title": "仪表板",
+    "description": "监控您在所有美国州的销售税合规情况",
+    "new_invoice": "新发票",
+    "setup_account": "设置账户",
+    "quick_actions": {
+      "title": "快捷操作",
+      "create_invoice": "创建发票",
+      "create_invoice_desc": "生成符合税收规定的发票",
+      "check_compliance": "检查合规",
+      "check_compliance_desc": "查看关联状态",
+      "auto_registration": "自动注册",
+      "auto_registration_desc": "自动化州注册"
+    },
+    "recent_activity": {
+      "title": "最近活动",
+      "empty": "暂无最近活动。请先创建您的第一张发票或完成入门流程。",
+      "invoice_paid": "发票 {number} 已付款",
+      "invoice_created": "发票 {number} 已创建",
+      "nexus_approaching": "关联阈值临近",
+      "nexus_reached": "在 {state} 达到关联阈值"
+    }
+  },
+  "stats": {
+    "total_revenue": "总收入",
+    "nexus_states": "有关联的州",
+    "tax_collected": "已收取税款",
+    "invoices": "发票",
+    "vs_last_month": "与上月相比",
+    "this_month": "本月"
+  },
+  "compliance": {
+    "title": "合规状态",
+    "description": "监控您在所有美国州的税收合规状态",
+    "alert": {
+      "title": "需要行动：已达到关联阈值",
+      "description": "您已在{state}达到经济关联阈值（{amount}）。需要在30天内注册。",
+      "start_registration": "开始注册",
+      "learn_more": "了解更多"
+    },
+    "states": {
+      "all": "所有州",
+      "registered": "已注册",
+      "nexus": "有关联",
+      "approaching": "接近阈值",
+      "no_activity": "无活动"
+    },
+    "table": {
+      "state": "州",
+      "revenue": "收入",
+      "transactions": "交易数",
+      "threshold": "阈值",
+      "status": "状态",
+      "actions": "操作"
+    }
+  },
+  "nexus": {
+    "title": "关联追踪",
+    "description": "追踪您在所有美国州的经济关联状态",
+    "map": {
+      "title": "美国关联状态地图",
+      "view_details": "查看详情",
+      "legend": "图例"
+    },
+    "status": {
+      "registered": "已注册",
+      "nexus": "已建立关联",
+      "approaching": "接近阈值",
+      "action": "需要行动",
+      "none": "无活动"
+    }
+  },
+  "invoices": {
+    "title": "发票",
+    "description": "管理您符合税收规定的发票并跟踪付款状态",
+    "search_placeholder": "搜索发票...",
+    "export": "导出",
+    "create_first": "创建您的第一张发票",
+    "empty": {
+      "title": "暂无发票",
+      "description": "创建您的第一张符合税收规定的发票以开始使用"
+    },
+    "table": {
+      "invoice": "发票",
+      "customer": "客户",
+      "amount": "金额",
+      "tax": "税款",
+      "status": "状态",
+      "date": "日期",
+      "actions": "操作"
+    },
+    "pagination": {
+      "showing": "显示 {shown} 条，共 {total} 条发票",
+      "previous": "上一页",
+      "next": "下一页"
+    },
+    "create": {
+      "title": "创建发票",
+      "customer_info": "客户信息",
+      "customer_name": "客户名称",
+      "customer_email": "客户邮箱",
+      "customer_address": "客户地址",
+      "business_address": "企业地址",
+      "city": "城市",
+      "state": "州",
+      "zip": "邮政编码",
+      "street": "街道地址",
+      "line_items": "明细项目",
+      "description": "描述",
+      "description_placeholder": "服务描述...",
+      "quantity": "数量",
+      "unit_price": "单价",
+      "add_item": "添加项目",
+      "create_invoice": "创建发票",
+      "creating": "创建中...",
+      "success": {
+        "title": "发票已创建",
+        "description": "您的发票已成功创建"
+      },
+      "error": {
+        "title": "创建发票失败",
+        "description": "请重试，如果问题持续存在请联系客服"
+      }
+    }
+  },
+  "settings": {
+    "title": "设置",
+    "description": "管理您的账户、偏好设置和订阅",
+    "profile": {
+      "title": "个人资料",
+      "first_name": "名",
+      "last_name": "姓",
+      "email": "邮箱",
+      "email_readonly": "邮箱不能更改",
+      "company_name": "公司名称",
+      "save_changes": "保存更改",
+      "saving": "保存中...",
+      "update_success": {
+        "title": "资料已更新",
+        "description": "您的个人资料已成功更新"
+      },
+      "update_error": {
+        "title": "更新资料失败"
+      }
+    },
+    "language": {
+      "title": "语言和地区",
+      "preferred": "首选语言",
+      "description": "选择您的界面首选语言"
+    },
+    "subscription": {
+      "title": "订阅和计费",
+      "current_plan": "当前计划",
+      "free": "免费版",
+      "free_description": "基础关联追踪和合规监控",
+      "pro": "专业版",
+      "pro_description": "完整发票生成和自动化功能",
+      "white_glove": "白手套服务",
+      "white_glove_description": "专属支持和定制解决方案",
+      "upgrade": "升级计划",
+      "upgrade_now": "立即升级",
+      "manage_billing": "管理计费",
+      "upgrade_benefits": {
+        "title": "升级解锁：",
+        "invoice_generation": "无限发票生成",
+        "automated_tracking": "自动化关联追踪",
+        "auto_registration": "自动化州注册",
+        "priority_support": "优先客户支持"
+      }
+    },
+    "account": {
+      "title": "账户管理",
+      "data_export": {
+        "title": "导出数据",
+        "description": "下载您的所有账户数据，包括发票和合规历史",
+        "button": "导出数据"
+      },
+      "danger_zone": {
+        "title": "危险区域",
+        "description": "永久删除您的账户和所有相关数据",
+        "button": "删除账户"
+      },
+      "delete_confirm": {
+        "title": "您确定吗？",
+        "description": "此操作无法撤消。这将永久删除您的账户并从我们的服务器中移除您的数据。",
+        "confirm": "删除账户"
+      }
+    }
+  },
+  "subscribe": {
+    "title": "选择您的计划",
+    "back_to_dashboard": "返回仪表板",
+    "hero": {
+      "title": "解锁完整税收合规",
+      "subtitle": "选择适合您业务需求的完美计划，开始使用专业税收合规工具。",
+      "benefits": {
+        "secure": "安全支付",
+        "instant": "即时访问",
+        "trusted": "500+信赖"
+      }
+    },
+    "popular": "最受欢迎",
+    "processing": "处理中...",
+    "start_trial": "开始免费试用",
+    "pro": {
+      "title": "专业版",
+      "description": "适合成长中的SaaS公司",
+      "features": {
+        "unlimited_invoices": "无限发票生成",
+        "automated_tracking": "自动化关联追踪",
+        "real_time_calculations": "实时税收计算",
+        "compliance_alerts": "智能合规警报",
+        "export_functionality": "数据导出功能",
+        "email_support": "优先邮件支持"
+      }
+    },
+    "white_glove": {
+      "title": "白手套服务",
+      "description": "带专属支持的综合解决方案",
+      "features": {
+        "everything_pro": "专业版的所有功能",
+        "dedicated_support": "专属客户经理",
+        "custom_integrations": "定制API集成",
+        "priority_compliance": "优先合规审查",
+        "phone_support": "24/7电话支持",
+        "quarterly_reviews": "季度合规审查"
+      }
+    },
+    "pricing": {
+      "per_month": "月"
+    },
+    "comparison": {
+      "title": "计划对比",
+      "subtitle": "找到适合您业务的完美选择",
+      "feature": "功能",
+      "free": "免费版",
+      "pro": "专业版",
+      "white_glove": "白手套服务",
+      "features": {
+        "nexus_tracking": "关联追踪",
+        "compliance_alerts": "合规警报",
+        "invoice_generation": "发票生成",
+        "automated_tracking": "自动化追踪",
+        "export_data": "数据导出",
+        "email_support": "邮件支持",
+        "phone_support": "电话支持",
+        "dedicated_manager": "专属经理"
+      }
+    },
+    "faq": {
+      "title": "有问题？",
+      "subtitle": "我们在这里帮助您开始使用",
+      "contact_support": "联系客服"
+    },
+    "footer": {
+      "secure_payment": "由Stripe提供安全支付处理",
+      "cancel_anytime": "随时取消。无隐藏费用。"
+    },
+    "error": {
+      "title": "支付失败"
+    }
+  },
+  "onboarding": {
+    "title": "欢迎使用税务合规专家",
+    "subtitle": "让我们为您设置销售税合规",
+    "step": "步骤",
+    "of": "共",
+    "skip": "暂时跳过",
+    "back": "返回",
+    "next": "下一步",
+    "complete": "完成设置",
+    "completing": "完成中...",
+    "step1": {
+      "title": "公司信息",
+      "description": "告诉我们关于您的业务"
+    },
+    "step2": {
+      "title": "业务详情",
+      "description": "额外的业务信息"
+    },
+    "step3": {
+      "title": "销售历史",
+      "description": "用于关联评估的历史销售数据"
+    },
+    "company_name": "公司名称",
+    "business_type": "业务类型",
+    "select_business_type": "选择业务类型",
+    "business_address": "公司地址",
+    "founded_year": "成立年份",
+    "employee_count": "员工人数",
+    "select_employee_count": "选择员工人数",
+    "historical_revenue": "按州历史收入",
+    "add_state": "添加州",
+    "add_first_state": "添加您的第一个州",
+    "no_revenue_data": "添加您有销售的州以评估关联要求",
+    "state": "州",
+    "select_state": "选择州",
+    "revenue": "收入 ($)",
+    "transactions": "交易数",
+    "success": {
+      "title": "设置完成",
+      "description": "您的账户已配置完成，合规状态已更新"
+    },
+    "error": {
+      "title": "设置失败"
+    }
+  },
+  "upgrade": {
+    "required": "需要升级",
+    "invoice_feature": "发票创建需要专业版订阅。升级以解锁无限发票生成。",
+    "pro_feature": "此功能需要专业版订阅。升级以解锁所有功能。",
+    "title": "升级到专业版"
+  },
+  "common": {
+    "cancel": "取消",
+    "remove": "移除",
+    "save": "保存",
+    "loading": "加载中...",
+    "view": "查看",
+    "edit": "编辑",
+    "delete": "删除",
+    "download": "下载",
+    "export": "导出"
+  }
+}

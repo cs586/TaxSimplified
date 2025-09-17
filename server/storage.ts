@@ -1,0 +1,170 @@
+import {
+  users,
+  nexusRules,
+  complianceStatus,
+  invoices,
+  type User,
+  type UpsertUser,
+  type NexusRule,
+  type InsertNexusRule,
+  type ComplianceStatus,
+  type InsertComplianceStatus,
+  type Invoice,
+  type InsertInvoice,
+} from "@shared/schema";
+import { db } from "./db";
+import { eq, and, sql } from "drizzle-orm";
+
+export interface IStorage {
+  // User operations (required for Replit Auth)
+  getUser(id: string): Promise<User | undefined>;
+  upsertUser(user: UpsertUser & { id?: string }): Promise<User>;
+  updateUserStripeInfo(userId: string, stripeCustomerId: string, stripeSubscriptionId?: string): Promise<User>;
+  
+  // Nexus rules operations
+  getNexusRules(): Promise<NexusRule[]>;
+  createNexusRule(rule: InsertNexusRule): Promise<NexusRule>;
+  
+  // Compliance status operations
+  getComplianceStatusByUser(userId: string): Promise<ComplianceStatus[]>;
+  upsertComplianceStatus(status: InsertComplianceStatus): Promise<ComplianceStatus>;
+  
+  // Invoice operations
+  getInvoicesByUser(userId: string): Promise<Invoice[]>;
+  getInvoice(id: string): Promise<Invoice | undefined>;
+  createInvoice(invoice: InsertInvoice): Promise<Invoice>;
+  updateInvoice(id: string, updates: Partial<InsertInvoice>): Promise<Invoice>;
+  
+  // Analytics
+  getUserStats(userId: string): Promise<{
+    totalRevenue: number;
+    nexusStates: number;
+    taxCollected: number;
+    invoiceCount: number;
+  }>;
+}
+
+export class DatabaseStorage implements IStorage {
+  // User operations
+  async getUser(id: string): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.id, id));
+    return user;
+  }
+
+  async upsertUser(userData: UpsertUser & { id?: string }): Promise<User> {
+    const { id, ...restData } = userData;
+    const dataToInsert = id ? { id, ...restData } : restData;
+    
+    const [user] = await db
+      .insert(users)
+      .values(dataToInsert as any)
+      .onConflictDoUpdate({
+        target: users.id,
+        set: {
+          ...restData,
+          updatedAt: new Date(),
+        },
+      })
+      .returning();
+    return user;
+  }
+
+  async updateUserStripeInfo(userId: string, stripeCustomerId: string, stripeSubscriptionId?: string): Promise<User> {
+    const [user] = await db
+      .update(users)
+      .set({
+        stripeCustomerId,
+        stripeSubscriptionId,
+        updatedAt: new Date(),
+      })
+      .where(eq(users.id, userId))
+      .returning();
+    return user;
+  }
+
+  // Nexus rules operations
+  async getNexusRules(): Promise<NexusRule[]> {
+    return await db.select().from(nexusRules);
+  }
+
+  async createNexusRule(rule: InsertNexusRule): Promise<NexusRule> {
+    const [nexusRule] = await db.insert(nexusRules).values(rule).returning();
+    return nexusRule;
+  }
+
+  // Compliance status operations
+  async getComplianceStatusByUser(userId: string): Promise<ComplianceStatus[]> {
+    return await db
+      .select()
+      .from(complianceStatus)
+      .where(eq(complianceStatus.userId, userId));
+  }
+
+  async upsertComplianceStatus(status: InsertComplianceStatus): Promise<ComplianceStatus> {
+    const [complianceStatusRecord] = await db
+      .insert(complianceStatus)
+      .values(status)
+      .onConflictDoUpdate({
+        target: [complianceStatus.userId, complianceStatus.state],
+        set: {
+          ...status,
+          updatedAt: new Date(),
+        },
+      })
+      .returning();
+    return complianceStatusRecord;
+  }
+
+  // Invoice operations
+  async getInvoicesByUser(userId: string): Promise<Invoice[]> {
+    return await db
+      .select()
+      .from(invoices)
+      .where(eq(invoices.userId, userId))
+      .orderBy(sql`${invoices.createdAt} DESC`);
+  }
+
+  async getInvoice(id: string): Promise<Invoice | undefined> {
+    const [invoice] = await db.select().from(invoices).where(eq(invoices.id, id));
+    return invoice;
+  }
+
+  async createInvoice(invoice: InsertInvoice): Promise<Invoice> {
+    const [newInvoice] = await db.insert(invoices).values(invoice).returning();
+    return newInvoice;
+  }
+
+  async updateInvoice(id: string, updates: Partial<InsertInvoice>): Promise<Invoice> {
+    const [updatedInvoice] = await db
+      .update(invoices)
+      .set({ ...updates, updatedAt: new Date() })
+      .where(eq(invoices.id, id))
+      .returning();
+    return updatedInvoice;
+  }
+
+  // Analytics
+  async getUserStats(userId: string): Promise<{
+    totalRevenue: number;
+    nexusStates: number;
+    taxCollected: number;
+    invoiceCount: number;
+  }> {
+    const userInvoices = await this.getInvoicesByUser(userId);
+    const userCompliance = await this.getComplianceStatusByUser(userId);
+
+    const totalRevenue = userInvoices.reduce((sum, invoice) => sum + parseFloat(invoice.subtotal), 0);
+    const taxCollected = userInvoices.reduce((sum, invoice) => sum + parseFloat(invoice.tax), 0);
+    const nexusStates = userCompliance.filter(status => status.hasNexus).length;
+    const invoiceCount = userInvoices.length;
+
+    return {
+      totalRevenue,
+      nexusStates,
+      taxCollected,
+      invoiceCount,
+    };
+  }
+}
+
+export const storage = new DatabaseStorage();

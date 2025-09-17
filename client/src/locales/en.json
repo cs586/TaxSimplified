@@ -1,0 +1,385 @@
+{
+  "app": {
+    "name": "TaxCompliance Pro"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "invoices": "Invoices",
+    "nexus_tracking": "Nexus Tracking",
+    "compliance": "Compliance",
+    "settings": "Settings"
+  },
+  "auth": {
+    "login": "Login",
+    "logout": "Logout",
+    "unauthorized": "Unauthorized",
+    "redirecting": "You are logged out. Logging in again..."
+  },
+  "landing": {
+    "hero": {
+      "title": "US Sales Tax Compliance Made Simple",
+      "subtitle": "Automated nexus tracking, real-time tax calculations, and compliance management designed specifically for Mandarin-speaking SaaS startups.",
+      "get_started": "Get Started Free",
+      "learn_more": "Learn More"
+    },
+    "features": {
+      "title": "Everything You Need for Tax Compliance",
+      "subtitle": "Comprehensive tools to manage your US sales tax obligations with confidence.",
+      "nexus_tracking": {
+        "title": "Nexus Tracking",
+        "description": "Automatically monitor sales thresholds across all US states and get notified when you approach nexus requirements."
+      },
+      "invoice_generation": {
+        "title": "Invoice Generation",
+        "description": "Create professional, tax-compliant invoices with real-time tax calculations for every transaction."
+      },
+      "compliance": {
+        "title": "Compliance Monitoring",
+        "description": "Stay on top of registration requirements and filing deadlines with intelligent alerts and recommendations."
+      }
+    },
+    "benefits": {
+      "title": "Why SaaS Companies Choose Us",
+      "subtitle": "Built specifically for the unique challenges of software companies expanding into US markets.",
+      "automated_tracking": "Automated nexus threshold monitoring",
+      "real_time_calculations": "Real-time tax calculations via TaxJar",
+      "compliance_alerts": "Proactive compliance alerts and deadlines",
+      "professional_invoices": "Professional invoice generation",
+      "bilingual_support": "Full bilingual support (English/Chinese)",
+      "expert_guidance": "Expert guidance for complex scenarios"
+    },
+    "cta": {
+      "title": "Ready to Get Compliant?",
+      "description": "Join hundreds of SaaS companies who trust us with their US tax compliance.",
+      "button": "Start Free Trial",
+      "no_credit_card": "No credit card required"
+    },
+    "footer": {
+      "copyright": "© 2024 TaxCompliance Pro. All rights reserved."
+    }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "description": "Monitor your sales tax compliance across all US states",
+    "new_invoice": "New Invoice",
+    "setup_account": "Setup Account",
+    "quick_actions": {
+      "title": "Quick Actions",
+      "create_invoice": "Create Invoice",
+      "create_invoice_desc": "Generate tax-compliant invoice",
+      "check_compliance": "Check Compliance",
+      "check_compliance_desc": "Review nexus status",
+      "auto_registration": "Auto Registration",
+      "auto_registration_desc": "Automated state registration"
+    },
+    "recent_activity": {
+      "title": "Recent Activity",
+      "empty": "No recent activity. Start by creating your first invoice or completing the onboarding process.",
+      "invoice_paid": "Invoice {number} paid",
+      "invoice_created": "Invoice {number} created",
+      "nexus_approaching": "Nexus threshold approaching",
+      "nexus_reached": "Nexus threshold reached in {state}"
+    }
+  },
+  "stats": {
+    "total_revenue": "Total Revenue",
+    "nexus_states": "States with Nexus",
+    "tax_collected": "Tax Collected",
+    "invoices": "Invoices",
+    "vs_last_month": "vs last month",
+    "this_month": "this month"
+  },
+  "compliance": {
+    "title": "Compliance Status",
+    "description": "Monitor your tax compliance status across all US states",
+    "alert": {
+      "title": "Action Required: Nexus Threshold Reached in",
+      "description": "You've reached the economic nexus threshold in {state} ({amount}). Registration is required within 30 days.",
+      "start_registration": "Start Registration",
+      "learn_more": "Learn More"
+    },
+    "states": {
+      "all": "All States",
+      "registered": "Registered",
+      "nexus": "Has Nexus",
+      "approaching": "Approaching",
+      "no_activity": "No Activity"
+    },
+    "table": {
+      "state": "State",
+      "revenue": "Revenue",
+      "transactions": "Transactions",
+      "threshold": "Threshold",
+      "status": "Status",
+      "actions": "Actions"
+    }
+  },
+  "nexus": {
+    "title": "Nexus Tracking",
+    "description": "Track your economic nexus status across all US states",
+    "map": {
+      "title": "US Nexus Status Map",
+      "view_details": "View Details",
+      "legend": "Legend"
+    },
+    "status": {
+      "registered": "Registered",
+      "nexus": "Nexus Established",
+      "approaching": "Approaching Threshold",
+      "action": "Action Required",
+      "none": "No Activity"
+    }
+  },
+  "invoices": {
+    "title": "Invoices",
+    "description": "Manage your tax-compliant invoices and track payment status",
+    "search_placeholder": "Search invoices...",
+    "export": "Export",
+    "create_first": "Create Your First Invoice",
+    "empty": {
+      "title": "No invoices yet",
+      "description": "Create your first tax-compliant invoice to get started"
+    },
+    "table": {
+      "invoice": "Invoice",
+      "customer": "Customer",
+      "amount": "Amount",
+      "tax": "Tax",
+      "status": "Status",
+      "date": "Date",
+      "actions": "Actions"
+    },
+    "pagination": {
+      "showing": "Showing {shown} of {total} invoices",
+      "previous": "Previous",
+      "next": "Next"
+    },
+    "create": {
+      "title": "Create Invoice",
+      "customer_info": "Customer Information",
+      "customer_name": "Customer Name",
+      "customer_email": "Customer Email",
+      "customer_address": "Customer Address",
+      "business_address": "Business Address",
+      "city": "City",
+      "state": "State",
+      "zip": "ZIP Code",
+      "street": "Street Address",
+      "line_items": "Line Items",
+      "description": "Description",
+      "description_placeholder": "Service description...",
+      "quantity": "Quantity",
+      "unit_price": "Unit Price",
+      "add_item": "Add Item",
+      "create_invoice": "Create Invoice",
+      "creating": "Creating...",
+      "success": {
+        "title": "Invoice Created",
+        "description": "Your invoice has been created successfully"
+      },
+      "error": {
+        "title": "Failed to Create Invoice",
+        "description": "Please try again or contact support if the problem persists"
+      }
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "description": "Manage your account, preferences, and subscription",
+    "profile": {
+      "title": "Profile Information",
+      "first_name": "First Name",
+      "last_name": "Last Name",
+      "email": "Email",
+      "email_readonly": "Email cannot be changed",
+      "company_name": "Company Name",
+      "save_changes": "Save Changes",
+      "saving": "Saving...",
+      "update_success": {
+        "title": "Profile Updated",
+        "description": "Your profile has been updated successfully"
+      },
+      "update_error": {
+        "title": "Failed to Update Profile"
+      }
+    },
+    "language": {
+      "title": "Language & Region",
+      "preferred": "Preferred Language",
+      "description": "Choose your preferred language for the interface"
+    },
+    "subscription": {
+      "title": "Subscription & Billing",
+      "current_plan": "Current Plan",
+      "free": "Free",
+      "free_description": "Basic nexus tracking and compliance monitoring",
+      "pro": "Pro",
+      "pro_description": "Full invoice generation and automated features",
+      "white_glove": "White Glove",
+      "white_glove_description": "Dedicated support and custom solutions",
+      "upgrade": "Upgrade Plan",
+      "upgrade_now": "Upgrade Now",
+      "manage_billing": "Manage Billing",
+      "upgrade_benefits": {
+        "title": "Upgrade to unlock:",
+        "invoice_generation": "Unlimited invoice generation",
+        "automated_tracking": "Automated nexus tracking",
+        "auto_registration": "Automated state registration",
+        "priority_support": "Priority customer support"
+      }
+    },
+    "account": {
+      "title": "Account Management",
+      "data_export": {
+        "title": "Export Data",
+        "description": "Download all your account data including invoices and compliance history",
+        "button": "Export Data"
+      },
+      "danger_zone": {
+        "title": "Danger Zone",
+        "description": "Permanently delete your account and all associated data",
+        "button": "Delete Account"
+      },
+      "delete_confirm": {
+        "title": "Are you sure?",
+        "description": "This action cannot be undone. This will permanently delete your account and remove your data from our servers.",
+        "confirm": "Delete Account"
+      }
+    }
+  },
+  "subscribe": {
+    "title": "Choose Your Plan",
+    "back_to_dashboard": "Back to Dashboard",
+    "hero": {
+      "title": "Unlock Full Tax Compliance",
+      "subtitle": "Choose the perfect plan for your business needs and get started with professional tax compliance tools.",
+      "benefits": {
+        "secure": "Secure Payment",
+        "instant": "Instant Access",
+        "trusted": "Trusted by 500+"
+      }
+    },
+    "popular": "Most Popular",
+    "processing": "Processing...",
+    "start_trial": "Start Free Trial",
+    "pro": {
+      "title": "Pro",
+      "description": "Perfect for growing SaaS companies",
+      "features": {
+        "unlimited_invoices": "Unlimited invoice generation",
+        "automated_tracking": "Automated nexus tracking",
+        "real_time_calculations": "Real-time tax calculations",
+        "compliance_alerts": "Smart compliance alerts",
+        "export_functionality": "Data export functionality",
+        "email_support": "Priority email support"
+      }
+    },
+    "white_glove": {
+      "title": "White Glove",
+      "description": "Comprehensive solution with dedicated support",
+      "features": {
+        "everything_pro": "Everything in Pro",
+        "dedicated_support": "Dedicated account manager",
+        "custom_integrations": "Custom API integrations",
+        "priority_compliance": "Priority compliance review",
+        "phone_support": "24/7 phone support",
+        "quarterly_reviews": "Quarterly compliance reviews"
+      }
+    },
+    "pricing": {
+      "per_month": "month"
+    },
+    "comparison": {
+      "title": "Compare Plans",
+      "subtitle": "Find the perfect fit for your business",
+      "feature": "Feature",
+      "free": "Free",
+      "pro": "Pro",
+      "white_glove": "White Glove",
+      "features": {
+        "nexus_tracking": "Nexus tracking",
+        "compliance_alerts": "Compliance alerts",
+        "invoice_generation": "Invoice generation",
+        "automated_tracking": "Automated tracking",
+        "export_data": "Export data",
+        "email_support": "Email support",
+        "phone_support": "Phone support",
+        "dedicated_manager": "Dedicated manager"
+      }
+    },
+    "faq": {
+      "title": "Questions?",
+      "subtitle": "We're here to help you get started",
+      "contact_support": "Contact Support"
+    },
+    "footer": {
+      "secure_payment": "Secure payment processing powered by Stripe",
+      "cancel_anytime": "Cancel anytime. No hidden fees."
+    },
+    "error": {
+      "title": "Payment Failed"
+    }
+  },
+  "onboarding": {
+    "title": "Welcome to TaxCompliance Pro",
+    "subtitle": "Let's get your sales tax compliance set up",
+    "step": "Step",
+    "of": "of",
+    "skip": "Skip for now",
+    "back": "Back",
+    "next": "Next Step",
+    "complete": "Complete Setup",
+    "completing": "Completing...",
+    "step1": {
+      "title": "Company Information",
+      "description": "Tell us about your business"
+    },
+    "step2": {
+      "title": "Business Details",
+      "description": "Additional business information"
+    },
+    "step3": {
+      "title": "Sales History",
+      "description": "Historical sales data for nexus assessment"
+    },
+    "company_name": "Company Name",
+    "business_type": "Business Type",
+    "select_business_type": "Select business type",
+    "business_address": "Business Address",
+    "founded_year": "Founded Year",
+    "employee_count": "Employee Count",
+    "select_employee_count": "Select employee count",
+    "historical_revenue": "Historical Revenue by State",
+    "add_state": "Add State",
+    "add_first_state": "Add Your First State",
+    "no_revenue_data": "Add states where you have sales to assess nexus requirements",
+    "state": "State",
+    "select_state": "Select state",
+    "revenue": "Revenue ($)",
+    "transactions": "Transactions",
+    "success": {
+      "title": "Setup Complete",
+      "description": "Your account has been configured and compliance status updated"
+    },
+    "error": {
+      "title": "Setup Failed"
+    }
+  },
+  "upgrade": {
+    "required": "Upgrade Required",
+    "invoice_feature": "Invoice creation requires a Pro subscription. Upgrade to unlock unlimited invoice generation.",
+    "pro_feature": "This feature requires a Pro subscription. Upgrade to unlock all features.",
+    "title": "Upgrade to Pro"
+  },
+  "common": {
+    "cancel": "Cancel",
+    "remove": "Remove",
+    "save": "Save",
+    "loading": "Loading...",
+    "view": "View",
+    "edit": "Edit",
+    "delete": "Delete",
+    "download": "Download",
+    "export": "Export"
+  }
+}
