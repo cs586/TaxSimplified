@@ -1,0 +1,92 @@
+Optimized Replit Prompt
+Generate a full-stack project using the PERN (PostgreSQL, Express, React, Node.js) stack. The project is a U.S. sales tax compliance platform designed specifically for Mandarin-speaking SaaS startups.
+Project Structure
+Follow a classic PERN monorepo structure:
+/client: The React frontend application.
+/server: The Express.js backend API.
+A root package.json to manage and run both client and server concurrently using concurrently.
+
+Backend (/server) - Express.js & Node.js
+1. Tech Stack & Setup:
+Runtime/Framework: Node.js with Express.js.
+Language: TypeScript with ES modules.
+Database: PostgreSQL.
+ORM: Drizzle ORM for type-safe database access.
+Validation: Zod for validating all API request bodies.
+Architecture: Implement a service layer to abstract business logic from the thin route handlers.
+2. Database Schema (PostgreSQL with Drizzle):
+users table:
+id (PK, UUID)
+email (string, unique)
+passwordHash (string)
+companyName (string)
+subscriptionTier (enum: 'free', 'pro', 'white-glove'), default 'free'.
+stripeCustomerId (string, nullable, unique)
+nexus_rules table:
+id (PK, serial)
+state (string, e.g., "CA", "NY")
+economicThreshold (integer, e.g., 100000 for $100,000)
+transactionThreshold (integer, e.g., 200)
+compliance_status table:
+id (PK, serial)
+userId (FK to users.id)
+state (string)
+hasNexus (boolean), default false
+isRegistered (boolean), default false
+invoices table:
+id (PK, UUID)
+userId (FK to users.id)
+customerData (JSONB)
+lineItems (JSONB)
+subtotal (decimal)
+tax (decimal)
+total (decimal)
+createdAt (timestamp with timezone)
+3. REST API Endpoints (with Zod validation):
+Authentication:
+POST /api/auth/register
+POST /api/auth/login
+GET /api/auth/profile (protected)
+Onboarding & Compliance:
+POST /api/onboarding/initial-assessment (receives sales data to establish baseline nexus status)
+GET /api/compliance/status (returns the user's compliance status for all states)
+Invoices:
+POST /api/invoices/calculate-tax (takes invoice data, returns calculated tax from TaxJar)
+POST /api/invoices/create (finalizes and saves an invoice)
+GET /api/invoices (lists all invoices for the user)
+Subscriptions (Stripe):
+POST /api/billing/create-checkout-session
+POST /api/webhooks/stripe (handles subscription lifecycle events)
+4. API Integrations:
+TaxJar: Create a tax.service.ts file. It should use the TaxJar API for tax calculations. Implement a comprehensive mock fallback service for development when the TAXJAR_API_KEY is not set. Include automatic failover with timeout protection.
+Stripe: Integrate for Pro tier subscription management. The billing endpoints should only be active if STRIPE_API_KEY is present in the environment variables.
+
+Frontend (/client) - React
+1. Tech Stack & Setup:
+Framework: React 18 with TypeScript and Vite.
+UI Components: shadcn/ui built on Radix UI primitives.
+Styling: Tailwind CSS.
+Routing: wouter for lightweight client-side navigation.
+State Management: TanStack Query (@tanstack/react-query) for all server state management (caching, fetching, and mutations).
+Internationalization (i18n): Use i18next and react-i18next for full bilingual support. Create translation files for English (en) and Chinese (zh).
+2. Pages & Components:
+Onboarding Flow: A multi-step modal for new users that captures their company profile and sales data for an initial nexus assessment.
+Dashboard Page:
+Nexus Map: A visual map of the U.S. showing nexus status per state.
+Compliance Alerts: A component that shows actionable alerts (e.g., "Nexus threshold reached in California").
+Invoicing Page:
+A form to create professional, branded invoices with real-time tax calculation.
+A data table (shadcn/ui) to display invoice history with export functionality.
+Settings Page: Allows users to manage their profile and subscription tier.
+Authentication: Login and Registration pages with a "kindergarten-simple" design philosophy.
+3. Key Features Implementation:
+Bilingual UX: Implement a language switcher (e.g., a dropdown in the navbar) that changes the language across the entire application. Ensure consistent terminology in both languages.
+Tier-Gated Features: Use a React Context to provide the user's subscription tier. Conditionally disable or hide features:
+Free Tier: Basic nexus checking.
+Pro Tier: Unlocks invoice generation, automated nexus tracking, and self-service registration tools.
+API Client: Create a type-safe API client function that centralizes fetch calls to the backend, seamlessly integrating with TanStack Query hooks.
+
+Development & Deployment
+Environment: Configure Vite for hot module replacement. Use an in-memory database or mock services for full offline development capabilities.
+Secrets Management: Create a .env.example file in the /server directory with placeholders for DATABASE_URL, JWT_SECRET, TAXJAR_API_KEY, and STRIPE_SECRET_KEY.
+
