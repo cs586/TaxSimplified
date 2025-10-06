@@ -14,6 +14,8 @@ import "./lib/i18n";
 import Landing from "@/pages/Landing";
 import Dashboard from "@/pages/Dashboard";
 import Invoices from "@/pages/Invoices";
+import Nexus from "@/pages/Nexus";
+import Compliance from "@/pages/Compliance";
 import Settings from "@/pages/Settings";
 import Subscribe from "@/pages/Subscribe";
 import Registration from "@/pages/Registration";
@@ -41,6 +43,8 @@ function Router() {
           <Route path="/" component={Dashboard} />
           <Route path="/dashboard" component={Dashboard} />
           <Route path="/invoices" component={Invoices} />
+          <Route path="/nexus" component={Nexus} />
+          <Route path="/compliance" component={Compliance} />
           <Route path="/registration" component={Registration} />
           <Route path="/settings" component={Settings} />
           <Route path="/subscribe" component={Subscribe} />
