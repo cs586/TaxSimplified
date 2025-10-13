@@ -36,7 +36,7 @@ function Router() {
         <>
           <Route path="/" component={Landing} />
           <Route path="/subscribe" component={Subscribe} />
-          <Route component={Landing} />
+          <Route path="/:rest*" component={Landing} />
         </>
       ) : (
         <>
